@@ -1,0 +1,352 @@
+{
+  "title": "Orbiting Studio Demo",
+  "slug": "orbiting_demo",
+  "synopsis": "A glowing geometric core rises and rotates above a reflective stage while orbiting moons trace a cinematic arc.",
+  "render": {
+    "engine": "CYCLES",
+    "samples": 12,
+    "resolution_x": 480,
+    "resolution_y": 270,
+    "fps": 12,
+    "frame_start": 1,
+    "frame_end": 36,
+    "use_denoiser": false,
+    "background_color": [
+      0.02,
+      0.03,
+      0.07,
+      1.0
+    ]
+  },
+  "camera": {
+    "name": "HeroCamera",
+    "location": [
+      7.5,
+      -7.5,
+      4.2
+    ],
+    "target": [
+      0.0,
+      0.0,
+      1.2
+    ],
+    "lens_mm": 38.0,
+    "keyframes": [
+      {
+        "frame": 1,
+        "location": [
+          7.5,
+          -7.5,
+          4.2
+        ],
+        "rotation_euler_deg": null,
+        "scale": null
+      },
+      {
+        "frame": 18,
+        "location": [
+          5.8,
+          -6.2,
+          3.6
+        ],
+        "rotation_euler_deg": null,
+        "scale": null
+      },
+      {
+        "frame": 36,
+        "location": [
+          4.5,
+          -7.0,
+          3.8
+        ],
+        "rotation_euler_deg": null,
+        "scale": null
+      }
+    ]
+  },
+  "lights": [
+    {
+      "name": "KeyLight",
+      "light_type": "AREA",
+      "location": [
+        4.5,
+        -3.5,
+        6.0
+      ],
+      "rotation_euler_deg": [
+        48.0,
+        0.0,
+        42.0
+      ],
+      "energy": 850.0,
+      "color": [
+        1.0,
+        0.94,
+        0.86
+      ],
+      "size": 3.0
+    },
+    {
+      "name": "RimLight",
+      "light_type": "AREA",
+      "location": [
+        -5.0,
+        4.0,
+        4.5
+      ],
+      "rotation_euler_deg": [
+        60.0,
+        0.0,
+        -135.0
+      ],
+      "energy": 650.0,
+      "color": [
+        0.35,
+        0.65,
+        1.0
+      ],
+      "size": 3.0
+    }
+  ],
+  "objects": [
+    {
+      "name": "StageFloor",
+      "primitive": "plane",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        18.0,
+        18.0,
+        1.0
+      ],
+      "material": {
+        "color": [
+          0.07,
+          0.08,
+          0.12,
+          1.0
+        ],
+        "metallic": 0.15,
+        "roughness": 0.25,
+        "emission_color": null,
+        "emission_strength": 0.0
+      },
+      "keyframes": [],
+      "subdivisions": 0
+    },
+    {
+      "name": "HeroCore",
+      "primitive": "ico_sphere",
+      "location": [
+        0.0,
+        0.0,
+        1.4
+      ],
+      "rotation_euler_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        0.95,
+        0.95,
+        0.95
+      ],
+      "material": {
+        "color": [
+          0.18,
+          0.72,
+          1.0,
+          1.0
+        ],
+        "metallic": 0.35,
+        "roughness": 0.15,
+        "emission_color": [
+          0.2,
+          0.75,
+          1.0,
+          1.0
+        ],
+        "emission_strength": 1.8
+      },
+      "keyframes": [
+        {
+          "frame": 1,
+          "location": [
+            0.0,
+            0.0,
+            1.15
+          ],
+          "rotation_euler_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": null
+        },
+        {
+          "frame": 18,
+          "location": [
+            0.0,
+            0.0,
+            1.75
+          ],
+          "rotation_euler_deg": [
+            20.0,
+            45.0,
+            180.0
+          ],
+          "scale": null
+        },
+        {
+          "frame": 36,
+          "location": [
+            0.0,
+            0.0,
+            1.25
+          ],
+          "rotation_euler_deg": [
+            0.0,
+            0.0,
+            360.0
+          ],
+          "scale": null
+        }
+      ],
+      "subdivisions": 2
+    },
+    {
+      "name": "OrbitRing",
+      "primitive": "torus",
+      "location": [
+        0.0,
+        0.0,
+        1.4
+      ],
+      "rotation_euler_deg": [
+        65.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.4,
+        1.4,
+        1.4
+      ],
+      "material": {
+        "color": [
+          0.95,
+          0.62,
+          0.18,
+          1.0
+        ],
+        "metallic": 0.9,
+        "roughness": 0.18,
+        "emission_color": null,
+        "emission_strength": 0.0
+      },
+      "keyframes": [
+        {
+          "frame": 1,
+          "location": null,
+          "rotation_euler_deg": [
+            65.0,
+            0.0,
+            0.0
+          ],
+          "scale": null
+        },
+        {
+          "frame": 36,
+          "location": null,
+          "rotation_euler_deg": [
+            65.0,
+            180.0,
+            360.0
+          ],
+          "scale": null
+        }
+      ],
+      "subdivisions": 0
+    },
+    {
+      "name": "Satellite",
+      "primitive": "uv_sphere",
+      "location": [
+        2.4,
+        0.0,
+        1.2
+      ],
+      "rotation_euler_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        0.35,
+        0.35,
+        0.35
+      ],
+      "material": {
+        "color": [
+          0.95,
+          0.25,
+          0.45,
+          1.0
+        ],
+        "metallic": 0.2,
+        "roughness": 0.25,
+        "emission_color": null,
+        "emission_strength": 0.0
+      },
+      "keyframes": [
+        {
+          "frame": 1,
+          "location": [
+            2.4,
+            0.0,
+            1.0
+          ],
+          "rotation_euler_deg": null,
+          "scale": null
+        },
+        {
+          "frame": 18,
+          "location": [
+            0.0,
+            2.4,
+            1.8
+          ],
+          "rotation_euler_deg": null,
+          "scale": null
+        },
+        {
+          "frame": 36,
+          "location": [
+            -2.4,
+            0.0,
+            1.1
+          ],
+          "rotation_euler_deg": null,
+          "scale": null
+        }
+      ],
+      "subdivisions": 0
+    }
+  ],
+  "audio": {
+    "narration": "Welcome to your automated 3D film studio.",
+    "start_time_sec": 0.2,
+    "voice": "en",
+    "music_mood": "ambient",
+    "music_volume": 0.2
+  }
+}
